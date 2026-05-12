@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot name="i3-V2.0">
+  <joint name="J1" type="revolute">
+    <origin xyz="-0.0000114 0.0000691 0.084 " rpy="0. 0. 0."/>
+    <parent link="i3_V2_0_base_link"/>
+    <child link="i3_V2_0_Link1"/>
+    <axis xyz="0. 0. 1."/>
+    <limit lower="-3.1399998" upper="3.1399998" effort="340282346638528859811704183484516925440." velocity="0.6283185"/>
+  </joint>
+  <joint name="J2" type="revolute">
+    <origin xyz="0.0039602 -0.053855 0.073 " rpy="1.5708 0. 0.073403"/>
+    <parent link="i3_V2_0_Link1"/>
+    <child link="i3_V2_0_Link2"/>
+    <axis xyz="0. 0. 1."/>
+    <limit lower="-3.1399998" upper="3.1399998" effort="340282346638528859811704183484516925440." velocity="0.6283185"/>
+  </joint>
+  <joint name="J3" type="revolute">
+    <origin xyz="-0.19282 0.18324 0.0025 " rpy="-0.0000001 -0. -0. "/>
+    <parent link="i3_V2_0_Link2"/>
+    <child link="i3_V2_0_Link3"/>
+    <axis xyz="0. 0. 1."/>
+    <limit lower="-3.1399998" upper="3.1399998" effort="340282346638528859811704183484516925440." velocity="0.6283185"/>
+  </joint>
+  <joint name="J4" type="revolute">
+    <origin xyz="0.20216 0.15787 0.0205 " rpy="0. 0. 0."/>
+    <parent link="i3_V2_0_Link3"/>
+    <child link="i3_V2_0_Link4"/>
+    <axis xyz="0. 0. 1."/>
+    <limit lower="-3.1399998" upper="3.1399998" effort="340282346638528859811704183484516925440." velocity="0.6283185"/>
+  </joint>
+  <joint name="J5" type="revolute">
+    <origin xyz="0.060293 0.0009432 0.042 " rpy="1.5708 1.3612 1.5863999"/>
+    <parent link="i3_V2_0_Link4"/>
+    <child link="i3_V2_0_Link5"/>
+    <axis xyz="0. 0. 1."/>
+    <limit lower="-3.1399998" upper="3.1399998" effort="340282346638528859811704183484516925440." velocity="0.6283185"/>
+  </joint>
+  <joint name="J6" type="revolute">
+    <origin xyz="-0.089578 -0.028493 0.041829" rpy="-1.5708048 -1.5479999 1.8791047"/>
+    <parent link="i3_V2_0_Link5"/>
+    <child link="i3_V2_0_Link6"/>
+    <axis xyz="0. 0. 1."/>
+    <limit lower="-3.1399998" upper="3.1399998" effort="340282346638528859811704183484516925440." velocity="0.6283185"/>
+  </joint>
+  <joint name="Tool_Joint" type="fixed">
+    <origin xyz="-0. 0. 0." rpy="-0.0000002 0. -0.0000001"/>
+    <parent link="i3_V2_0_Link6"/>
+    <child link="ee_Link"/>
+  </joint>
+  <joint name="root_joint" type="fixed">
+    <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+    <parent link="i3_V2_0"/>
+    <child link="i3_V2_0_base_link"/>
+  </joint>
+  <joint name="suction_cpu_joint" type="fixed">
+    <origin xyz="-0. 0. 0.115" rpy="-0.0000002 0. -0.0000001"/>
+    <parent link="i3_V2_0_Link6"/>
+    <child link="ee_Link_Suction_Cup_Suction_Cup"/>
+  </joint>
+  <link name="ee_Link">
+    <visual>
+      <origin xyz="0. 0. 0.005" rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="./meshes/Mount.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0. 0. 0.06" rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="./meshes/Tube.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0. 0. 0.1125" rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="./meshes/Tip.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0. 0. 0.005" rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="./meshes/Mount.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0. 0. 0.06" rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="./meshes/Tube.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0. 0. 0.1125" rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="./meshes/Tip.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="ee_Link_Suction_Cup_Suction_Cup"/>
+  <link name="i3_V2_0"/>
+  <link name="i3_V2_0_Link1">
+    <inertial>
+      <origin xyz="0.0002723 -0.0037018 0.0706437" rpy="0. 0. 0."/>
+      <mass value="1.172529"/>
+      <inertia ixx="0.0026187" ixy="0.0000065" ixz="-0.0000018" iyy="0.0025302" iyz="0.000025" izz="0.0015981"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.0001613 -0.0009809 0.0440577" rpy="0. 0. 0."/>
+      <geometry>
+        <sphere radius="0.059068"/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="-0.0004666 0.0018012 0.0876305" rpy="0. 0. 0."/>
+      <geometry>
+        <sphere radius="0.06"/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="./meshes/i3_V2_0_Link1_visuals_Link1_mesh.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="./meshes/i3_V2_0_Link1_collisions_Link1_mesh.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="./meshes/i3_V2_0_Link1_collisions_Link1_mesh.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="i3_V2_0_Link2">
+    <inertial>
+      <origin xyz="-0.0859711 0.0816932 0.0713766" rpy="0. 0. 0."/>
+      <mass value="2.7781751"/>
+      <inertia ixx="0.0213564" ixy="0.0175709" ixz="-0.0000848" iyy="0.0231501" iyz="0.0000808" izz="0.0381073"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.1878162 0.1786497 0.0742433" rpy="-0.0000001 -0. -0. "/>
+      <geometry>
+        <sphere radius="0.0684636"/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.0036116 0.0005721 0.0778004" rpy="-0.0000001 -0. -0. "/>
+      <geometry>
+        <sphere radius="0.0684636"/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="-0.1399593 0.1341303 0.0751326" rpy="-0.0000001 -0. -0. "/>
+      <geometry>
+        <sphere radius="0.05"/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="-0.0921023 0.0896109 0.0760219" rpy="-0.0000001 -0. -0. "/>
+      <geometry>
+        <sphere radius="0.05"/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="-0.0442454 0.0450915 0.0769111" rpy="-0.0000001 -0. -0. "/>
+      <geometry>
+        <sphere radius="0.05"/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0. 0. -0." rpy="-0.0000001 -0. -0. "/>
+      <geometry>
+        <mesh filename="./meshes/i3_V2_0_Link2_visuals_Link2_mesh.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0. 0. -0." rpy="-0.0000001 -0. -0. "/>
+      <geometry>
+        <mesh filename="./meshes/i3_V2_0_Link2_collisions_Link2_mesh.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0. 0. -0." rpy="-0.0000001 -0. -0. "/>
+      <geometry>
+        <mesh filename="./meshes/i3_V2_0_Link2_collisions_Link2_mesh.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="i3_V2_0_Link3">
+    <inertial>
+      <origin xyz="0.1189786 0.0928703 -0.0376025" rpy="0. 0. 0."/>
+      <mass value="1.5216064"/>
+      <inertia ixx="0.0069859" ixy="-0.0070469" ixz="0.0004373" iyy="0.0105176" iyz="0.0003387" izz="0.0155845"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.202323 0.1573121 -0.0424602" rpy="0. 0. 0."/>
+      <geometry>
+        <sphere radius="0.05"/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.0023699 0.0020533 -0.0356827" rpy="0. 0. 0."/>
+      <geometry>
+        <sphere radius="0.055"/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.1505435 0.1171065 -0.0407051" rpy="0. 0. 0."/>
+      <geometry>
+        <sphere radius="0.055"/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.099977 0.0778428 -0.0389911" rpy="0. 0. 0."/>
+      <geometry>
+        <sphere radius="0.05"/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.050595 0.0394989 -0.0373173" rpy="0. 0. 0."/>
+      <geometry>
+        <sphere radius="0.05"/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="-0. 0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="./meshes/i3_V2_0_Link3_visuals_Link3_mesh.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="-0. 0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="./meshes/i3_V2_0_Link3_collisions_Link3_mesh.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0. 0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="./meshes/i3_V2_0_Link3_collisions_Link3_mesh.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="i3_V2_0_Link4">
+    <inertial>
+      <origin xyz="-0.0015357 0.0000482 0.0390406" rpy="0. 0. 0."/>
+      <mass value="0.6334454"/>
+      <inertia ixx="0.0005123" ixy="-0.0000042" ixz="-0.000003" iyy="0.0009161" iyz="-0.0000003" izz="0.0008861"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.0253828 -0.0003757 0.0404696" rpy="0. 0. 0."/>
+      <geometry>
+        <sphere radius="0.05"/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.0216213 0.0013869 0.0393628" rpy="0. 0. 0."/>
+      <geometry>
+        <sphere radius="0.05"/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="./meshes/i3_V2_0_Link4_visuals_Link4_mesh.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="./meshes/i3_V2_0_Link4_collisions_Link4_mesh.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="./meshes/i3_V2_0_Link4_collisions_Link4_mesh.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="i3_V2_0_Link5">
+    <inertial>
+      <origin xyz="0.0014843 0.0003969 0.0392404" rpy="0. 0. 0."/>
+      <mass value="0.6334465"/>
+      <inertia ixx="0.0005483" ixy="-0.000115" ixz="0.0000028" iyy="0.0008801" iyz="0.0000012" izz="0.0008861"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.0232055 0.0080286 0.0401161" rpy="-0.0000001 -0.0000001 -0.0000001"/>
+      <geometry>
+        <sphere radius="0.045"/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="-0.0238351 -0.0100663 0.0431129" rpy="-0.0000001 -0.0000001 -0.0000001"/>
+      <geometry>
+        <sphere radius="0.045"/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="-0. -0. 0." rpy="-0.0000001 -0.0000001 -0.0000001"/>
+      <geometry>
+        <mesh filename="./meshes/i3_V2_0_Link5_visuals_Link5_mesh.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="-0. -0. 0." rpy="-0.0000001 -0.0000001 -0.0000001"/>
+      <geometry>
+        <mesh filename="./meshes/i3_V2_0_Link5_collisions_Link5_mesh.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0. -0. 0." rpy="-0.0000001 -0.0000001 -0.0000001"/>
+      <geometry>
+        <mesh filename="./meshes/i3_V2_0_Link5_collisions_Link5_mesh.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="i3_V2_0_Link6">
+    <inertial>
+      <origin xyz="0.0007731 -0.0000798 -0.0186497" rpy="0. 0. 0."/>
+      <mass value="0.1371296"/>
+      <inertia ixx="0.0000595" ixy="0.0000002" ixz="0.0000003" iyy="0.0000619" iyz="-0." izz="0.000098"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0. 0. 0." rpy="-0.0000002 0. -0.0000001"/>
+      <geometry>
+        <mesh filename="./meshes/i3_V2_0_Link6_visuals_Link6_mesh.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="-0. 0. 0." rpy="-0.0000002 0. -0.0000001"/>
+      <geometry>
+        <mesh filename="./meshes/i3_V2_0_Link6_collisions_Link6_mesh.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0. 0. 0." rpy="-0.0000002 0. -0.0000001"/>
+      <geometry>
+        <mesh filename="./meshes/i3_V2_0_Link6_collisions_Link6_mesh.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="i3_V2_0_base_link">
+    <inertial>
+      <origin xyz="-0.0000091 0.0002483 0.0369836" rpy="0. 0. 0."/>
+      <mass value="0.9733108"/>
+      <inertia ixx="0.0015063" ixy="-0." ixz="0.0000001" iyy="0.0014907" iyz="0.0000001" izz="0.0019063"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="./meshes/i3_V2_0_base_link_visuals_base_link_mesh.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="./meshes/i3_V2_0_base_link_collisions_base_link_mesh.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+</robot>
